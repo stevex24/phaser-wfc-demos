@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IllusionWorld — The False Junction</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: auto; max-width: 56rem; padding: 1.5rem; color: #f0f5fb; background: #101827; font: 1.15rem system-ui, sans-serif; }
+  h1 { margin: .25em 0; }
+  canvas { width: 100%; display: block; border: 1px solid #67809a; border-radius: 12px; background: #19283c; }
+  .controls { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+  button { font: inherit; font-weight: bold; padding: .7em 1em; color: #101827; background: #e4f1ff; border: 0; border-radius: .4rem; cursor: pointer; }
+  button:focus-visible { outline: 3px solid #ffc76c; outline-offset: 4px; }
+</style>
+<main>
+  <p>IllusionWorld · Day 5 movement preview</p>
+  <h1>The False Junction</h1>
+  <p>Use the left and right arrow keys or the buttons to walk along the path.</p>
+  <canvas id="scene" width="760" height="420" aria-label="A walking character on a blue and gold isometric walkway">A browser with Canvas support is required.</canvas>
+  <div class="controls">
+    <button id="back" type="button">← Walk back</button>
+    <button id="forward" type="button">Walk forward →</button>
+  </div>
+  <p id="position" role="status">Position: start</p>
+  <noscript>This movement preview needs JavaScript.</noscript>
+</main>
+<script type="module" src="./src/falseJunctionPreview.js"></script>
+</html>
