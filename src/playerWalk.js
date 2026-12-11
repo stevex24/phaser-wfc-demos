@@ -31,11 +31,11 @@ export class PlayerWalk {
     return true;
   }
 
-  pose(now, origin) {
+  pose(now, origin, project = id => this.level.project(id, origin)) {
     this.advance(now);
-    const from = this.level.project(this.node, origin);
+    const from = project(this.node);
     if (!this.step) return { ...from, stride: 0 };
-    const to = this.level.project(this.step.to, origin);
+    const to = project(this.step.to);
     const t = Math.max(0, (now - this.step.start) / this.duration);
     return {
       x: from.x + (to.x - from.x) * t,
