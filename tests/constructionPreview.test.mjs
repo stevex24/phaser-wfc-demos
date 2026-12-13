@@ -10,7 +10,7 @@ test("reveal separates the matched points, pauses play, and remains available af
   const ctx = new Proxy({ arc: (x, y, radius) => dots.push([x, y, radius]) }, {
     get: (target, key) => target[key] ?? (() => {})
   });
-  for (const id of ["scene", "position", "back", "forward", "reveal", "construction", "finish span", "restart"]) {
+  for (const id of ["scene", "position", "back", "forward", "reveal", "construction", "finish span", "restart", "angle", "angle-note"]) {
     controls[id] = {
       addEventListener: (_, fn) => { handlers[id] = fn; },
       setAttribute: (key, value) => { controls[id][key] = value; }
@@ -19,7 +19,6 @@ test("reveal separates the matched points, pauses play, and remains available af
   controls.scene.getContext = () => ctx;
   globalThis.document = { querySelector: sel => controls[sel.slice(1)] };
   globalThis.window = {
-    matchMedia: () => ({ matches: false }),
     addEventListener: (_, fn) => { handlers.keyboard = fn; }
   };
   globalThis.performance = { now: () => now };
@@ -35,9 +34,17 @@ test("reveal separates the matched points, pauses play, and remains available af
   draw(475);
   assert.equal(controls.reveal["aria-pressed"], "true");
   assert.equal(controls.construction.hidden, false);
-  assert.deepEqual(ends(), [[0, -18, 6], [0, 18, 6]]);
+  assert.deepEqual(ends(), [[0, 0, 6], [0, 0, 6]]);
+  controls.angle.value = "55";
+  handlers.angle();
   draw(950);
-  assert.deepEqual(ends(), [[0, -36, 6], [0, 36, 6]]);
+  assert.ok(ends()[0][0] > 60);
+  assert.deepEqual(ends()[1], [0, 0, 6]);
+  assert.equal(controls["angle-note"].textContent, "Turned view: the rings separate.");
+  controls.angle.value = "0";
+  handlers.angle();
+  draw(975);
+  assert.deepEqual(ends(), [[0, 0, 6], [0, 0, 6]]);
   key("ArrowRight");
   draw(1000);
   assert.equal(controls.position.textContent, "Position: start");
