@@ -11,19 +11,23 @@
   .controls { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
   button { font: inherit; font-weight: bold; padding: .7em 1em; color: #101827; background: #e4f1ff; border: 0; border-radius: .4rem; cursor: pointer; }
   button:focus-visible { outline: 3px solid #ffc76c; outline-offset: 4px; }
+  button:disabled { opacity: .55; cursor: default; }
+  #reveal[aria-pressed="true"] { background: #ffc76c; }
 </style>
 <main>
-  <p>IllusionWorld · Day 6 construction preview</p>
+  <p>IllusionWorld · Day 7 playable lesson</p>
   <h1>The False Junction</h1>
-  <p>Use the left and right arrow keys or the buttons to walk along the path.</p>
+  <p>Walk to the doorway. Use the left and right arrows or the buttons below.</p>
   <canvas id="scene" width="760" height="420" aria-label="A walking character on a blue and gold isometric walkway">A browser with Canvas support is required.</canvas>
   <div class="controls">
     <button id="back" type="button">← Walk back</button>
     <button id="forward" type="button">Walk forward →</button>
     <button id="reveal" type="button" aria-pressed="false">Reveal Construction</button>
+    <button id="restart" type="button">Restart</button>
   </div>
-  <p id="construction" role="status" hidden>Construction view: the blue path is at height 0 and the gold path is at height 2. The dashed line connects both junctions to the screen point they shared. Walking resumes when you return to the perceived view.</p>
+  <p id="construction" role="status" hidden>Follow the blue and gold markers. From the walking view they line up, but the paths do not touch. Walking is paused in this view.</p>
   <p id="position" role="status">Position: start</p>
+  <p id="finish" role="status"><span hidden><strong>You reached the doorway!</strong> The game let you cross where the paths lined up. Use Reveal Construction to see the gap, or Restart to try again.</span></p>
   <noscript>This movement preview needs JavaScript.</noscript>
 </main>
 <script type="module" src="./src/falseJunctionPreview.js"></script>
